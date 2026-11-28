@@ -16,9 +16,9 @@ public class Address
 
     public bool IsInUSA()
     {
-        return _country.ToLower() == "usa"
-            || _country.ToLower() == "united states"
-            || _country.ToLower() == "united states of america";
+        return string.Equals(_country, "USA", StringComparison.OrdinalIgnoreCase)
+            || string.Equals(_country, "United States", StringComparison.OrdinalIgnoreCase)
+            || string.Equals(_country, "United States of America", StringComparison.OrdinalIgnoreCase);
     }
 
     public string GetFullAddress()
