@@ -98,6 +98,11 @@ public class ListingActivity : Activity
             }
         }
 
+        while (Console.KeyAvailable)
+        {
+            Console.ReadKey(true);
+        }
+
         Console.WriteLine();
         Console.WriteLine("Time is up.");
         return items;
