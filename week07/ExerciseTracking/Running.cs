@@ -8,6 +8,11 @@ public class Running : Activity
     public Running(DateTime date, int length, double distance)
         : base(date, length)
     {
+        if (distance <= 0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(distance));
+        }
+
         _distance = distance;
     }
 
@@ -18,11 +23,11 @@ public class Running : Activity
 
     public override double GetSpeed()
     {
-        return (_distance / GetLength()) * 60;
+        return (GetDistance() / GetLength()) * 60;
     }
 
     public override double GetPace()
     {
-        return GetLength() / _distance;
+        return GetLength() / GetDistance();
     }
 }

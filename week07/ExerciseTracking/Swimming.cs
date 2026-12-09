@@ -8,6 +8,11 @@ public class Swimming : Activity
     public Swimming(DateTime date, int length, int laps)
         : base(date, length)
     {
+        if (laps <= 0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(laps));
+        }
+
         _laps = laps;
     }
 

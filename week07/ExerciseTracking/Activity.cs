@@ -1,5 +1,6 @@
 
 using System;
+using System.Globalization;
 
 public abstract class Activity
 {
@@ -8,6 +9,11 @@ public abstract class Activity
 
     public Activity(DateTime date, int length)
     {
+        if (length <= 0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(length));
+        }
+
         _date = date;
         _length = length;
     }
@@ -30,6 +36,14 @@ public abstract class Activity
 
     public string GetSummary()
     {
-        return $"{_date.ToString("dd MMM yyyy", System.Globalization.CultureInfo.InvariantCulture)} {GetType().Name} ({_length} min): Distance {GetDistance():F1} km, Speed {GetSpeed():F1} kph, Pace: {GetPace():F1} min per km";
+        string date = _date.ToString(
+            "dd MMM yyyy",
+            CultureInfo.InvariantCulture
+        );
+
+        return $"{date} {GetType().Name} ({_length} min): " +
+               $"Distance {GetDistance().ToString("F1", CultureInfo.InvariantCulture)} km, " +
+               $"Speed {GetSpeed().ToString("F1", CultureInfo.InvariantCulture)} kph, " +
+               $"Pace: {GetPace().ToString("F1", CultureInfo.InvariantCulture)} min per km";
     }
 }

@@ -8,6 +8,11 @@ public class Cycling : Activity
     public Cycling(DateTime date, int length, double speed)
         : base(date, length)
     {
+        if (speed <= 0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(speed));
+        }
+
         _speed = speed;
     }
 
