@@ -16,9 +16,24 @@ public class ChecklistGoal : Goal
         int amountCompleted = 0)
         : base(shortName, description, points)
     {
-        _amountCompleted = amountCompleted;
+        if (target <= 0)
+        {
+            throw new ArgumentException("Target must be greater than zero.");
+        }
+
+        if (bonus < 0)
+        {
+            throw new ArgumentException("Bonus cannot be negative.");
+        }
+
+        if (amountCompleted < 0 || amountCompleted > target)
+        {
+            throw new ArgumentException("Invalid completion progress.");
+        }
+
         _target = target;
         _bonus = bonus;
+        _amountCompleted = amountCompleted;
     }
 
     public override int RecordEvent()

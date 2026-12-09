@@ -3,7 +3,10 @@ namespace EternalQuest;
 
 public class EternalGoal : Goal
 {
-    public EternalGoal(string shortName, string description, int points)
+    public EternalGoal(
+        string shortName,
+        string description,
+        int points)
         : base(shortName, description, points)
     {
     }
@@ -20,7 +23,7 @@ public class EternalGoal : Goal
 
     public override string GetDetailsString()
     {
-        return $"[ ] {ShortName} ({Description})";
+        return $"[ ] {ShortName} ({Description}) - Ongoing";
     }
 
     public override string GetStringRepresentation()

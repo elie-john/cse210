@@ -5,7 +5,10 @@ public class SimpleGoal : Goal
 {
     private bool _isComplete;
 
-    public SimpleGoal(string shortName, string description, int points,
+    public SimpleGoal(
+        string shortName,
+        string description,
+        int points,
         bool isComplete = false)
         : base(shortName, description, points)
     {
@@ -20,6 +23,7 @@ public class SimpleGoal : Goal
         }
 
         _isComplete = true;
+
         return Points;
     }
 

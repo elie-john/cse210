@@ -24,6 +24,21 @@ public abstract class Goal
 
     public Goal(string shortName, string description, int points)
     {
+        if (string.IsNullOrWhiteSpace(shortName))
+        {
+            throw new ArgumentException("Goal name cannot be empty.");
+        }
+
+        if (string.IsNullOrWhiteSpace(description))
+        {
+            throw new ArgumentException("Description cannot be empty.");
+        }
+
+        if (points < 0)
+        {
+            throw new ArgumentException("Points cannot be negative.");
+        }
+
         _shortName = shortName;
         _description = description;
         _points = points;
@@ -35,7 +50,7 @@ public abstract class Goal
 
     public virtual string GetDetailsString()
     {
-        return $"{_shortName} ({_description})";
+        return $"{_shortName}: {_description}";
     }
 
     public abstract string GetStringRepresentation();
